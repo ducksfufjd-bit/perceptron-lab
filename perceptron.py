@@ -35,7 +35,9 @@ def main() -> None:
     """Прочитать аргументы и запустить оба эксперимента."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", type=int, default=100, help="количество точек")
-    parser.add_argument("--lr", type=float, default=0.1, help="скорость обучения на точках")
+    parser.add_argument(
+        "--lr", type=float, default=0.1, help="скорость обучения на точках"
+    )
     parser.add_argument("--epochs", type=int, default=100, help="лимит эпох для точек")
     args = parser.parse_args()
 

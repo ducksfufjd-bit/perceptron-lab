@@ -1,6 +1,15 @@
-import matplotlib.pyplot as plt
+"""Графики границы решения и ошибок перцептрона по эпохам."""
 
-def plot_errors(errors):
+from collections.abc import Sequence
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+
+from perceptron_lab.model import Perceptron
+
+
+def plot_errors(errors: Sequence[int]) -> None:
+    """Строит график числа ошибок во время обучения."""
     epochs = range(1, len(errors) + 1)
 
     plt.figure()
@@ -8,11 +17,13 @@ def plot_errors(errors):
     plt.xlabel("Эпоха")
     plt.ylabel("Количество ошибок")
     plt.title("Ошибки при обучении")
-    plt.xticks(epochs)
+    plt.gca().xaxis.set_major_locator(MaxNLocator(integer=True))
     plt.grid()
     plt.show()
 
-def graph(X, y, model):
+
+def graph(X: Sequence[Sequence[float]], y: Sequence[int], model: Perceptron) -> None:
+    """Рисует размеченные точки и границу решения двумерной модели."""
     plt.figure()
 
     for features, label in zip(X, y):

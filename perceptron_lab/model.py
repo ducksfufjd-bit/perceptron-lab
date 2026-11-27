@@ -1,17 +1,31 @@
+"""Бинарный перцептрон с пороговой активацией."""
+
+from collections.abc import Sequence
+
+
 class Perceptron:
-    def __init__(self, n_features, learning_rate=0.1, epochs=100):
-        self.w = [0] * n_features
-        self.bias = 0
+    """Обучает линейный классификатор для классов 0 и 1."""
+
+    def __init__(
+        self, n_features: int, learning_rate: float = 0.1, epochs: int = 100
+    ) -> None:
+        """Инициализирует веса, смещение и параметры обучения."""
+        self.w = [0.0] * n_features
+        self.bias = 0.0
         self.learning_rate = learning_rate
         self.epochs = epochs
-        self.errors = []
+        self.errors: list[int] = []
 
-    def activate(self, score):
+    def activate(self, score: float) -> int:
+        """Преобразует взвешенную сумму в метку класса."""
         return 1 if score >= 0 else 0
 
-    def predict(self, features):
+    def predict(self, features: Sequence[float]) -> int:
+        """Вычисляет класс одного объекта с текущими весами."""
         if len(features) != len(self.w):
-            raise ValueError("Количество признаков должно совпадать с количеством весов")
+            raise ValueError(
+                "Количество признаков должно совпадать с количеством весов"
+            )
 
         score = self.bias
 
@@ -19,7 +33,8 @@ class Perceptron:
             score += self.w[i] * features[i]
         return self.activate(score)
 
-    def train(self, X, y):
+    def train(self, X: Sequence[Sequence[float]], y: Sequence[int]) -> None:
+        """Обновляет веса по ошибкам и сохраняет число ошибок каждой эпохи."""
         if len(X) == 0:
             raise ValueError("Нет примеров для обучения")
 
@@ -55,7 +70,8 @@ class Perceptron:
         else:
             print("Исчерпан лимит эпох")
 
-    def score(self, X, y):
+    def score(self, X: Sequence[Sequence[float]], y: Sequence[int]) -> float:
+        """Возвращает долю правильных прогнозов для переданных объектов."""
         if len(X) == 0:
             raise ValueError("Нет примеров для проверки точности")
 

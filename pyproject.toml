@@ -8,5 +8,15 @@ pythonpath = ["."]
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+[tool.mypy]
+strict = true
+files = ["perceptron.py", "perceptron_lab", "tests"]
+
+# Модули scikit-learn без опубликованных типов.
+[[tool.mypy.overrides]]
+module = ["sklearn.datasets", "sklearn.model_selection"]
+ignore_missing_imports = true
